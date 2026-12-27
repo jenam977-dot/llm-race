@@ -1,0 +1,16 @@
+# Prices are USD per 1M tokens. Free tier = 0. Keys only via env vars.
+[[providers]]
+name = "groq"
+base_url = "https://api.groq.com/openai/v1"
+model = "llama-3.3-70b-versatile"
+api_key_env = "GROQ_API_KEY"
+price_in = 0
+price_out = 0
+
+[[providers]]
+name = "my-gateway"
+base_url = "https://llm.example.com/v1"
+model = "auto"
+api_key_env = "MY_GATEWAY_API_KEY"
+price_in = 0
+price_out = 0
