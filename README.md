@@ -10,9 +10,8 @@ SambaNova, DeepSeek, Mistral, Together, OpenAI — or your own gateway.
 ## Install
 
 ```bash
-pipx install git+https://github.com/jenam977-dot/llm-race.git
-# or
-pip install git+https://github.com/jenam977-dot/llm-race.git
+pip install llm-provider-race
+# or without a permanent install: pipx run --spec llm-provider-race llm-race --help
 ```
 
 Zero dependencies. Python 3.10+ (TOML config needs 3.11+).
@@ -27,6 +26,8 @@ export GROQ_API_KEY=...
 export GEMINI_API_KEY=...
 llm-race "Explain black holes in two lines"
 ```
+
+Illustrative sample output (numbers depend on your providers and network):
 
 ```text
 #  provider  model                    status  ttft_ms  total_ms  tok/s  tokens  cost_usd
@@ -79,6 +80,20 @@ Exit codes: `0` at least one provider answered, `1` all failed,
 - [LLM Gateway Doctor](https://github.com/jenam977-dot/llm-gateway-doctor) — is my gateway down, or just the model?
 - [Free API Doctor](https://github.com/jenam977-dot/free-api-doctor) — which of my free keys still work?
 - [PR Radar](https://github.com/jenam977-dot/pr-radar) — track all your open PRs.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
 
 ## License
 
